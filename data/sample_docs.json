@@ -1,0 +1,52 @@
+[
+  {
+    "id": "DOC-101",
+    "title": "Payment Gateway Timeout Handling",
+    "content": "When integrating with the v3 payment API, error code ERR_GW_5042 indicates an upstream bank timeout. Retry with exponential backoff starting at 200ms up to 3 attempts before routing to the fallback processor."
+  },
+  {
+    "id": "DOC-102",
+    "title": "Database Connection Pooling Best Practices",
+    "content": "High-throughput microservices should maintain a minimum pool size of 10 connections and a max lifetime of 1800 seconds to prevent stale socket exceptions during load spikes."
+  },
+  {
+    "id": "DOC-103",
+    "title": "Hardware Security Module (HSM) Provisioning",
+    "content": "Firmware revision FW-9920-X requires manual key rotation every 90 days. Automated rotation on FW-9920-X will trigger a safety lockout state (Status 0x8F)."
+  },
+  {
+    "id": "DOC-104",
+    "title": "Vector Index Memory Optimization",
+    "content": "Using Scalar Quantization (SQ8) on 768-dimensional embeddings reduces RAM footprint by approximately 75% with less than 1.5% degradation in Recall@10."
+  },
+  {
+    "id": "DOC-105",
+    "title": "Rate Limiting & Throttling Architecture",
+    "content": "Token bucket rate limiters deployed at the API edge enforce 1,000 requests per minute per tenant ID. Exceeding this threshold returns HTTP 429 with a Retry-After header."
+  },
+  {
+    "id": "DOC-106",
+    "title": "Kubernetes Pod OOMKilled Troubleshooting",
+    "content": "If a worker container exits with code 137, inspect JVM heap limits or Python memory leaks. Ensure container memory limits exceed peak RSS usage by at least 20%."
+  },
+  {
+    "id": "DOC-107",
+    "title": "Authentication Token Revocation",
+    "content": "Short-lived JWT access tokens (15-minute TTL) paired with Redis-backed refresh token blacklists prevent unauthorized session persistence after password resets."
+  },
+  {
+    "id": "DOC-108",
+    "title": "Legacy ERP Sync Error Codes",
+    "content": "During nightly batch ingestion from SAP, warning WRN-409-DUP signifies a duplicate invoice hash. The pipeline safely skips the record and logs it to the dead-letter queue."
+  },
+  {
+    "id": "DOC-109",
+    "title": "Distributed Tracing Context Propagation",
+    "content": "All internal gRPC calls must forward the W3C traceparent header to maintain end-to-end span visibility across asynchronous Kafka consumers."
+  },
+  {
+    "id": "DOC-110",
+    "title": "Cold Storage Archival Policy",
+    "content": "Audit logs older than 365 days are automatically transitioned from hot NVMe storage to object storage cold tiers using lifecycle rules to reduce storage spend by 60%."
+  }
+]
