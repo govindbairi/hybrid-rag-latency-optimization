@@ -2,7 +2,7 @@
 
 Reducing end-to-end Retrieval-Augmented Generation (RAG) latency by **~40%** (from **~1.80s down to ~1.05s**) while improving retrieval precision on exact technical identifiers, error codes, and domain-specific queries.
 
-![RAG Architecture Diagram](assets/architecture.png)
+![RAG Architecture Diagram](architecture.png)
 
 ## Table of Contents
 - [Overview](#overview)
